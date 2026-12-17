@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" fill="none">
+  <defs>
+    <radialGradient id="favBg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1E2638" />
+      <stop offset="100%" stop-color="#111622" />
+    </radialGradient>
+    <linearGradient id="favGold" x1="0" y1="0" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FACC15" />
+      <stop offset="55%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#EF4444" />
+    </linearGradient>
+  </defs>
+  <rect width="140" height="140" rx="28" fill="#111622" />
+  <path d="M70 8L124 28V68C124 98 101 120 70 129C39 120 16 98 16 68V28L70 8Z" fill="url(#favBg)" stroke="url(#favGold)" stroke-width="5" />
+  <path d="M70 16L115 34V67C115 92.5 96 112 70 120C44 112 25 92.5 25 67V34L70 16Z" stroke="#EF4444" stroke-width="2" />
+  <circle cx="70" cy="60" r="25" fill="#A86A45" />
+  <path d="M45 50C45 33 95 33 95 50L91 57H49L45 50Z" fill="#16A34A" />
+  <path d="M91 51L107 58L95 62Z" fill="#16A34A" />
+  <rect x="50" y="53" width="17" height="11" rx="3" fill="#0F141E" stroke="#FACC15" stroke-width="1.6" />
+  <rect x="73" y="53" width="17" height="11" rx="3" fill="#0F141E" stroke="#FACC15" stroke-width="1.6" />
+  <line x1="67" y1="58" x2="73" y2="58" stroke="#FACC15" stroke-width="2" />
+  <path d="M62 71Q70 77 78 71" stroke="#0F141E" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M54 85Q70 98 86 85" stroke="#FACC15" stroke-width="3.5" fill="none" />
+  <circle cx="70" cy="94" r="4.5" fill="#FACC15" />
+  <path d="M52 100L70 112L88 100Z" fill="#FFFFFF" />
+</svg>

@@ -1,0 +1,8 @@
+{
+  "name": "Loss Sentos Andreas",
+  "description": "Loss Sentos Andreas is the multi-GTA modding hub for GTA San Andreas, GTA V, GTA IV, and Vice City with glowing first-login avatar frames, gallery avatar customization, and live human chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

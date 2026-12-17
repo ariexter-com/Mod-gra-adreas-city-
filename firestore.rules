@@ -1,0 +1,227 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isSiteCreator() {
+      return isVerified()
+        && (
+          request.auth.token.email == 'ytboxing27@gmail.com'
+          || request.auth.token.email == 'ari905771@gmail.com'
+        );
+    }
+
+    function isValidCommunityMod(data) {
+      return data.keys().hasAll([
+        'title', 'category', 'version', 'authorName', 'authorUid',
+        'sizeLabel', 'installPath', 'dependencies', 'summary',
+        'visibility', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'title', 'category', 'gameTitle', 'platform', 'version', 'authorName', 'authorUid',
+        'sizeLabel', 'installPath', 'dependencies', 'summary',
+        'configSnippet', 'downloadUrl', 'visibility', 'createdAt', 'updatedAt'
+      ])
+      && data.title is string && data.title.size() >= 2 && data.title.size() <= 100
+      && data.category in ['core', 'graphics', 'vehicles', 'maps', 'scripts']
+      && (!data.keys().hasAny(['gameTitle']) || data.gameTitle in ['gtasa', 'gtav', 'gtaiv', 'gtavc'])
+      && (!data.keys().hasAny(['platform']) || data.platform in ['pc', 'android', 'both'])
+      && data.version is string && data.version.size() >= 1 && data.version.size() <= 32
+      && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+      && data.authorUid is string && isValidId(data.authorUid) && data.authorUid == request.auth.uid
+      && data.sizeLabel is string && data.sizeLabel.size() >= 1 && data.sizeLabel.size() <= 24
+      && data.installPath is string && data.installPath.size() >= 1 && data.installPath.size() <= 160
+      && data.dependencies is list && data.dependencies.size() <= 8
+      && (data.dependencies.size() == 0 || (data.dependencies[0] is string && data.dependencies[0].size() <= 64))
+      && data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 1200
+      && (!data.keys().hasAny(['configSnippet']) || (data.configSnippet is string && data.configSnippet.size() <= 1200))
+      && (!data.keys().hasAny(['downloadUrl']) || (data.downloadUrl is string && data.downloadUrl.size() <= 300))
+      && data.visibility == 'public'
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidModComment(data) {
+      return data.keys().hasAll(['modId', 'authorUid', 'authorName', 'text', 'visibility', 'createdAt'])
+      && data.keys().hasOnly(['modId', 'authorUid', 'authorName', 'text', 'visibility', 'createdAt'])
+      && isValidId(data.modId)
+      && isValidId(data.authorUid) && data.authorUid == request.auth.uid
+      && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+      && data.text is string && data.text.size() >= 1 && data.text.size() <= 500
+      && data.visibility == 'public'
+      && data.createdAt is timestamp;
+    }
+
+    function isValidChatMessage(data) {
+      return data.keys().hasAll(['channel', 'authorUid', 'authorName', 'text', 'visibility', 'createdAt'])
+      && data.keys().hasOnly([
+        'channel', 'authorUid', 'authorName', 'text',
+        'attachedModId', 'attachedModTitle', 'visibility', 'createdAt'
+      ])
+      && data.channel in ['general', 'load-order', 'showcase', 'cleo']
+      && isValidId(data.authorUid) && data.authorUid == request.auth.uid
+      && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+      && data.text is string && data.text.size() >= 1 && data.text.size() <= 600
+      && (!data.keys().hasAny(['attachedModId']) || (data.attachedModId is string && data.attachedModId.size() <= 128))
+      && (!data.keys().hasAny(['attachedModTitle']) || (data.attachedModTitle is string && data.attachedModTitle.size() <= 100))
+      && data.visibility == 'public'
+      && data.createdAt is timestamp;
+    }
+
+    function isValidPlayerPresence(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'platform', 'activeModCount', 'visibility', 'updatedAt'])
+      && data.keys().hasOnly([
+        'uid', 'displayName', 'platform', 'activeModCount',
+        'statusNote', 'avatarGlow', 'photoUrl', 'visibility', 'updatedAt'
+      ])
+      && isValidId(data.uid) && data.uid == userId && data.uid == request.auth.uid
+      && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+      && data.platform in ['pc', 'android', 'both']
+      && data.activeModCount is int && data.activeModCount >= 0 && data.activeModCount <= 500
+      && (!data.keys().hasAny(['statusNote']) || (data.statusNote is string && data.statusNote.size() <= 120))
+      && (!data.keys().hasAny(['avatarGlow']) || data.avatarGlow is bool)
+      && (!data.keys().hasAny(['photoUrl']) || (data.photoUrl is string && data.photoUrl.size() <= 500 && data.photoUrl.matches('^https://.*')))
+      && data.visibility == 'public'
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidModLike(data) {
+      return data.keys().hasAll(['modId', 'userUid', 'visibility', 'createdAt'])
+      && data.keys().hasOnly(['modId', 'userUid', 'visibility', 'createdAt'])
+      && isValidId(data.modId)
+      && isValidId(data.userUid) && data.userUid == request.auth.uid
+      && data.visibility == 'public'
+      && data.createdAt is timestamp;
+    }
+
+    function isValidUsedModEntry(data, userId, modId) {
+      return data.keys().hasAll(['modId', 'ownerUid', 'enabled', 'updatedAt'])
+      && data.keys().hasOnly(['modId', 'ownerUid', 'enabled', 'notes', 'updatedAt'])
+      && isValidId(data.modId) && data.modId == modId
+      && isValidId(data.ownerUid) && data.ownerUid == userId
+      && data.enabled is bool
+      && (!data.keys().hasAny(['notes']) || (data.notes is string && data.notes.size() <= 300))
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidCreatorSupport(data) {
+      return data.keys().hasAll(['danaHolder', 'giftLabel', 'visibility', 'updatedAt'])
+      && data.keys().hasOnly([
+        'danaNumber', 'danaHolder', 'giftUrl', 'giftLabel',
+        'thankYouNote', 'visibility', 'updatedAt'
+      ])
+      && (!data.keys().hasAny(['danaNumber']) || (data.danaNumber is string && data.danaNumber.size() <= 40))
+      && data.danaHolder is string && data.danaHolder.size() >= 1 && data.danaHolder.size() <= 80
+      && (!data.keys().hasAny(['giftUrl']) || (data.giftUrl is string && data.giftUrl.size() <= 300 && (data.giftUrl == '' || data.giftUrl.matches('^https://.*'))))
+      && data.giftLabel is string && data.giftLabel.size() >= 1 && data.giftLabel.size() <= 60
+      && (!data.keys().hasAny(['thankYouNote']) || (data.thankYouNote is string && data.thankYouNote.size() <= 400))
+      && data.visibility == 'public'
+      && data.updatedAt is timestamp;
+    }
+
+    match /mods/{modId} {
+      allow get: if isValidId(modId) && existing().visibility == 'public';
+      allow list: if existing().visibility == 'public';
+      allow create: if isVerified() && isValidId(modId) && isValidCommunityMod(incoming())
+                    && incoming().createdAt == request.time
+                    && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(modId) && isValidCommunityMod(incoming())
+                    && existing().authorUid == request.auth.uid
+                    && incoming().authorUid == existing().authorUid
+                    && incoming().createdAt == existing().createdAt
+                    && incoming().updatedAt == request.time
+                    && incoming().diff(existing()).affectedKeys().hasOnly([
+                      'title', 'category', 'gameTitle', 'platform', 'version', 'sizeLabel', 'installPath',
+                      'dependencies', 'summary', 'configSnippet', 'downloadUrl', 'updatedAt'
+                    ]);
+      allow delete: if isVerified() && isValidId(modId) && (existing().authorUid == request.auth.uid || isSiteCreator());
+    }
+
+    match /mod_comments/{commentId} {
+      allow get: if isValidId(commentId) && existing().visibility == 'public';
+      allow list: if existing().visibility == 'public';
+      allow create: if isVerified() && isValidId(commentId) && isValidModComment(incoming())
+                    && incoming().createdAt == request.time;
+      allow delete: if isVerified() && isValidId(commentId) && (existing().authorUid == request.auth.uid || isSiteCreator());
+    }
+
+    match /chat_messages/{messageId} {
+      allow get: if isValidId(messageId) && existing().visibility == 'public';
+      allow list: if existing().visibility == 'public';
+      allow create: if isVerified() && isValidId(messageId) && isValidChatMessage(incoming())
+                    && incoming().createdAt == request.time;
+      allow delete: if isVerified() && isValidId(messageId) && (existing().authorUid == request.auth.uid || isSiteCreator());
+    }
+
+    match /players/{userId} {
+      allow get: if isValidId(userId) && existing().visibility == 'public';
+      allow list: if existing().visibility == 'public';
+      allow create: if isVerified() && isOwner(userId) && isValidId(userId)
+                    && isValidPlayerPresence(incoming(), userId)
+                    && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isOwner(userId) && isValidId(userId)
+                    && isValidPlayerPresence(incoming(), userId)
+                    && (!existing().keys().hasAny(['uid']) || incoming().uid == existing().uid)
+                    && incoming().updatedAt == request.time;
+      allow delete: if isVerified() && isOwner(userId) && isValidId(userId);
+    }
+
+    match /mod_likes/{likeId} {
+      allow get: if isValidId(likeId) && existing().visibility == 'public';
+      allow list: if existing().visibility == 'public';
+      allow create: if isVerified() && isValidId(likeId) && isValidModLike(incoming())
+                    && likeId == incoming().modId + '_' + request.auth.uid
+                    && incoming().createdAt == request.time;
+      allow delete: if isVerified() && isValidId(likeId) && existing().userUid == request.auth.uid;
+    }
+
+    match /creator_support/{configId} {
+      allow get: if configId == 'main' && existing().visibility == 'public';
+      allow create, update: if isSiteCreator() && configId == 'main'
+                            && isValidCreatorSupport(incoming())
+                            && incoming().updatedAt == request.time;
+    }
+
+    match /users/{userId}/used_mods/{modId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(modId);
+      allow list: if isOwner(userId) && isValidId(userId);
+      allow create: if isVerified() && isOwner(userId) && isValidId(userId) && isValidId(modId)
+                    && isValidUsedModEntry(incoming(), userId, modId)
+                    && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isOwner(userId) && isValidId(userId) && isValidId(modId)
+                    && isValidUsedModEntry(incoming(), userId, modId)
+                    && incoming().ownerUid == existing().ownerUid
+                    && incoming().modId == existing().modId
+                    && incoming().updatedAt == request.time
+                    && incoming().diff(existing()).affectedKeys().hasOnly(['enabled', 'notes', 'updatedAt']);
+      allow delete: if isVerified() && isOwner(userId) && isValidId(userId) && isValidId(modId);
+    }
+  }
+}

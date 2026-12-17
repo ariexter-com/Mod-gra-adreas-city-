@@ -1,0 +1,281 @@
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .bg-city-grid {
+    background-color: #111622;
+    background-image:
+      radial-gradient(ellipse 75% 50% at 20% 0%, rgba(250, 204, 21, 0.085), transparent 68%),
+      radial-gradient(ellipse 65% 45% at 88% 12%, rgba(239, 68, 68, 0.07), transparent 68%),
+      radial-gradient(ellipse 70% 45% at 50% 100%, rgba(30, 41, 59, 0.55), transparent 72%),
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+  }
+
+  @keyframes avatarGlowPulse {
+    0%, 100% {
+      opacity: 0.45;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.78;
+      transform: scale(1.045);
+    }
+  }
+
+  @keyframes avatarBrutalHalo {
+    0%, 100% {
+      opacity: 0.75;
+      transform: scale(0.98);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes avatarBrutalShockwave {
+    0% {
+      opacity: 0.72;
+      transform: scale(0.96);
+    }
+    70% {
+      opacity: 0;
+      transform: scale(1.24);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.24);
+    }
+  }
+
+  @keyframes frameOrbitSpin {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+  @keyframes frameOrbitCounterSpin {
+    from {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+  }
+
+  @keyframes miniGtaOrbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes miniGtaFloat {
+    0%, 100% {
+      transform: translateY(0px) scale(1);
+    }
+    50% {
+      transform: translateY(-1.5px) scale(1.06);
+    }
+  }
+
+  @keyframes nitroFlicker {
+    0%, 100% {
+      opacity: 0.8;
+      transform: scaleX(0.92);
+    }
+    50% {
+      opacity: 1;
+      transform: scaleX(1.22);
+    }
+  }
+
+  @keyframes miniTwinkle {
+    0%, 100% {
+      opacity: 0.45;
+      transform: scale(0.85) rotate(0deg);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.12) rotate(20deg);
+    }
+  }
+
+  @keyframes corePulse {
+    0%, 100% {
+      opacity: 0.72;
+      transform: scale(0.97);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes razorSpin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .avatar-glow-halo {
+    animation: avatarGlowPulse 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    will-change: transform, opacity;
+  }
+
+  .avatar-brutal-halo {
+    animation: avatarBrutalHalo 1.6s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .avatar-brutal-shockwave {
+    animation: avatarBrutalShockwave 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    will-change: transform, opacity;
+  }
+
+  .moving-frame-beam {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    aspect-ratio: 1 / 1;
+    animation: frameOrbitSpin 7.5s linear infinite;
+    will-change: transform;
+  }
+
+  .moving-frame-beam-fast {
+    animation-duration: 4.8s;
+  }
+
+  .moving-frame-beam-brutal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 210%;
+    aspect-ratio: 1 / 1;
+    animation: frameOrbitSpin 2.3s linear infinite;
+    will-change: transform;
+  }
+
+  .moving-frame-beam-brutal-reverse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 210%;
+    aspect-ratio: 1 / 1;
+    animation: frameOrbitCounterSpin 3.6s linear infinite;
+    will-change: transform;
+  }
+
+  .avatar-brutal-outer-spin {
+    animation: miniGtaOrbit 5.5s linear infinite reverse;
+    will-change: transform;
+  }
+
+  .avatar-mini-orbit {
+    animation: miniGtaOrbit 12s linear infinite;
+    will-change: transform;
+  }
+
+  .avatar-mini-orbit-fast {
+    animation: miniGtaOrbit 7.2s linear infinite;
+    will-change: transform;
+  }
+
+  .avatar-mini-counter-spin {
+    animation: miniGtaOrbit 12s linear infinite reverse;
+    will-change: transform;
+  }
+
+  .avatar-mini-counter-spin-fast {
+    animation: miniGtaOrbit 7.2s linear infinite reverse;
+    will-change: transform;
+  }
+
+  .avatar-mini-bob {
+    animation: miniGtaFloat 2.8s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .avatar-nitro-flicker {
+    animation: nitroFlicker 0.36s ease-in-out infinite;
+    transform-origin: right center;
+    will-change: transform, opacity;
+  }
+
+  .avatar-mini-twinkle {
+    animation: miniTwinkle 2.4s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .avatar-core-pulse {
+    animation: corePulse 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    will-change: transform, opacity;
+  }
+
+  .avatar-razor-spin {
+    animation: razorSpin 6.5s linear infinite;
+    will-change: transform;
+  }
+
+  .reduce-motion-manual .avatar-glow-halo,
+  .reduce-motion-manual .avatar-brutal-halo,
+  .reduce-motion-manual .avatar-brutal-shockwave,
+  .reduce-motion-manual .moving-frame-beam,
+  .reduce-motion-manual .moving-frame-beam-fast,
+  .reduce-motion-manual .moving-frame-beam-brutal,
+  .reduce-motion-manual .moving-frame-beam-brutal-reverse,
+  .reduce-motion-manual .avatar-brutal-outer-spin,
+  .reduce-motion-manual .avatar-mini-orbit,
+  .reduce-motion-manual .avatar-mini-orbit-fast,
+  .reduce-motion-manual .avatar-mini-counter-spin,
+  .reduce-motion-manual .avatar-mini-counter-spin-fast,
+  .reduce-motion-manual .avatar-mini-bob,
+  .reduce-motion-manual .avatar-nitro-flicker,
+  .reduce-motion-manual .avatar-mini-twinkle,
+  .reduce-motion-manual .avatar-core-pulse,
+  .reduce-motion-manual .avatar-razor-spin {
+    animation: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .avatar-glow-halo,
+    .avatar-brutal-halo,
+    .avatar-brutal-shockwave,
+    .moving-frame-beam,
+    .moving-frame-beam-fast,
+    .moving-frame-beam-brutal,
+    .moving-frame-beam-brutal-reverse,
+    .avatar-brutal-outer-spin,
+    .avatar-mini-orbit,
+    .avatar-mini-orbit-fast,
+    .avatar-mini-counter-spin,
+    .avatar-mini-counter-spin-fast,
+    .avatar-mini-bob,
+    .avatar-nitro-flicker,
+    .avatar-mini-twinkle,
+    .avatar-core-pulse,
+    .avatar-razor-spin {
+      animation: none !important;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

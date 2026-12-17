@@ -1,0 +1,441 @@
+{
+  "entities": {
+    "CommunityMod": {
+      "title": "CommunityMod",
+      "description": "A user-submitted GTA San Andreas mod entry in the Andreas Mod Cty catalog.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Display name of the GTA San Andreas mod."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["core", "graphics", "vehicles", "maps", "scripts"],
+          "description": "Mod category identifier."
+        },
+        "gameTitle": {
+          "type": "string",
+          "enum": ["gtasa", "gtav", "gtaiv", "gtavc"],
+          "description": "GTA game edition: GTA San Andreas, GTA V, GTA IV, or GTA Vice City."
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["pc", "android", "both"],
+          "description": "Target platform: PC Desktop, Android Mobile, or both."
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "Version tag such as v1.0 or Build 33."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Public display name of the uploader or mod creator."
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the uploader."
+        },
+        "sizeLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "description": "Human-readable archive size such as 14.2 MB."
+        },
+        "installPath": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Recommended installation directory inside GTA San Andreas."
+        },
+        "dependencies": {
+          "type": "array",
+          "description": "Up to 8 required base mods such as ASI Loader or CLEO 4.4."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200,
+          "description": "Detailed overview of features and compatibility."
+        },
+        "configSnippet": {
+          "type": "string",
+          "maxLength": 1200,
+          "description": "Optional INI or CLEO configuration example."
+        },
+        "downloadUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional external repository or release URL."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Visibility state for public catalog queries."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "version",
+        "authorName",
+        "authorUid",
+        "sizeLabel",
+        "installPath",
+        "dependencies",
+        "summary",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ModComment": {
+      "title": "ModComment",
+      "description": "A public user comment or compatibility note on a GTA San Andreas mod.",
+      "type": "object",
+      "properties": {
+        "modId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Identifier of the target mod."
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the commenter."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Public display name of the commenter."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Comment body text."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Visibility flag."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "modId",
+        "authorUid",
+        "authorName",
+        "text",
+        "visibility",
+        "createdAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A real-time message in the Andreas Mod Cty global community chat.",
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "enum": ["general", "load-order", "showcase", "cleo"],
+          "description": "Chat room channel identifier."
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the sender."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Public display name of the sender."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "description": "Chat message content."
+        },
+        "attachedModId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional referenced mod ID."
+        },
+        "attachedModTitle": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Optional referenced mod title."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Visibility flag."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "channel",
+        "authorUid",
+        "authorName",
+        "text",
+        "visibility",
+        "createdAt"
+      ]
+    },
+    "PlayerPresence": {
+      "title": "PlayerPresence",
+      "description": "Public non-PII modder profile so signed-in Google players can find each other.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Public display name."
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["pc", "android", "both"],
+          "description": "Preferred GTA SA platform."
+        },
+        "activeModCount": {
+          "type": "integer",
+          "description": "Number of mods active in the player's setup."
+        },
+        "statusNote": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Short public status note."
+        },
+        "avatarGlow": {
+          "type": "boolean",
+          "description": "Permanent glowing login bonus avatar aura unlocked via Google sign-in."
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Public Google profile avatar image URL."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Public directory visibility."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last seen timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "platform",
+        "activeModCount",
+        "visibility",
+        "updatedAt"
+      ]
+    },
+    "UsedModEntry": {
+      "title": "UsedModEntry",
+      "description": "Tracks whether a user currently uses a mod in their personal GTA SA setup.",
+      "type": "object",
+      "properties": {
+        "modId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Identifier of the mod."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the pack owner."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether the mod is currently active in the user's game folder."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional personal configuration or load order note."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "modId",
+        "ownerUid",
+        "enabled",
+        "updatedAt"
+      ]
+    },
+    "ModLike": {
+      "title": "ModLike",
+      "description": "A user upvote record for a mod.",
+      "type": "object",
+      "properties": {
+        "modId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Target mod identifier."
+        },
+        "userUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Public visibility for count queries."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "modId",
+        "userUid",
+        "visibility",
+        "createdAt"
+      ]
+    },
+    "CreatorSupportConfig": {
+      "title": "CreatorSupportConfig",
+      "description": "Public creator donation configuration (DANA account and external gift link).",
+      "type": "object",
+      "properties": {
+        "danaNumber": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "DANA wallet phone/account identifier."
+        },
+        "danaHolder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Recipient display name for DANA gifts."
+        },
+        "giftUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional external donation link (Saweria, Trakteer, DANA link)."
+        },
+        "giftLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Button label for the external gift link."
+        },
+        "thankYouNote": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Support message displayed to donors."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Public visibility for support page."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "danaHolder",
+        "giftLabel",
+        "visibility",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/mods/{modId}": {
+      "schema": { "$ref": "#/entities/CommunityMod" },
+      "description": "Public community-submitted GTA mods across SA, V, IV, and Vice City."
+    },
+    "/mod_comments/{commentId}": {
+      "schema": { "$ref": "#/entities/ModComment" },
+      "description": "Public comments and compatibility reports for mods."
+    },
+    "/chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Global community chat messages across channels."
+    },
+    "/players/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerPresence" },
+      "description": "Public non-PII modder presence directory with permanent login glowing avatar bonus."
+    },
+    "/mod_likes/{likeId}": {
+      "schema": { "$ref": "#/entities/ModLike" },
+      "description": "Public upvote records keyed by modId and userUid."
+    },
+    "/creator_support/{configId}": {
+      "schema": { "$ref": "#/entities/CreatorSupportConfig" },
+      "description": "Public DANA and donation link configuration managed by the site creator."
+    },
+    "/users/{userId}/used_mods/{modId}": {
+      "schema": { "$ref": "#/entities/UsedModEntry" },
+      "description": "Private per-user list of GTA mods currently installed."
+    }
+  }
+}
